@@ -12,7 +12,7 @@ export type CtaName =
   | 'explore_vedic_maths'
   | 'explore_curriculum_classes'
   | 'contact_us'
-  | 'reserve_spot';
+  | 'apply_to_train';
 
 export type CtaLocation =
   | 'header'
@@ -21,20 +21,14 @@ export type CtaLocation =
   | 'two_ways_section'
   | 'contact_section'
   | 'contact_quick_link'
-  | 'blog_body'
-  | 'canada_demo_header'
-  | 'canada_demo_hero'
-  | 'canada_demo_teacher'
-  | 'canada_demo_closing_band'
-  | 'canada_demo_popup';
+  | 'blog_body';
 
-export type OfferingType = 'vedic_maths' | 'curriculum_aligned' | 'general';
+export type OfferingType = 'vedic_maths' | 'curriculum_aligned' | 'teacher_training' | 'general';
 
 export type FormId =
   | 'contact_form'
   | 'sunday_demo_modal'
-  | 'personal_assessment_modal'
-  | 'canada_demo_form';
+  | 'personal_assessment_modal';
 
 declare global {
   interface Window {
@@ -117,82 +111,23 @@ export function trackLeadSubmission(
 }
 
 /**
- * Tracks a campaign landing page view in GA4.
+ * Tracks a teacher-training application in GA4, after Supabase confirms it was saved.
+ * Kept separate from generate_lead so teacher applications don't count as student leads.
+ * Never passes PII to GA4.
  */
-export function trackCampaignPageView(campaign: string, pagePath: string): void {
+export function trackTeacherApplication(background: string): void {
   if (typeof window === 'undefined') return;
 
-  const params: Record<string, any> = {
-    page_location: window.location.href,
-    page_path: pagePath,
-    campaign,
-  };
+  const params: Record<string, any> = { background };
 
   if (import.meta.env.DEV || window.location.search.includes('debug_mode=true')) {
     params.debug_mode = true;
   }
 
   if (typeof window.gtag === 'function') {
-    window.gtag('event', 'page_view', params);
+    window.gtag('event', 'teacher_application', params);
   } else {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(['event', 'page_view', params]);
-  }
-}
-
-/**
- * Tracks a campaign registration form submit attempt.
- */
-export function trackCampaignFormSubmit(formId: FormId, campaign: string): void {
-  if (typeof window === 'undefined') return;
-
-  const params: Record<string, any> = {
-    form_id: formId,
-    campaign,
-  };
-
-  if (import.meta.env.DEV || window.location.search.includes('debug_mode=true')) {
-    params.debug_mode = true;
-  }
-
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'form_submit', params);
-  } else {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(['event', 'form_submit', params]);
-  }
-}
-
-export type CampaignPopupEvent =
-  | 'canada_demo_popup_impression'
-  | 'canada_demo_popup_dismiss'
-  | 'canada_demo_popup_cta_click';
-
-/**
- * Tracks a campaign pop-up interaction in GA4 (impression, dismiss, CTA click).
- * Callers are responsible for firing each event once per interaction.
- */
-export function trackCampaignPopupEvent(
-  event: CampaignPopupEvent,
-  campaign: string,
-  extra?: Record<string, string>
-): void {
-  if (typeof window === 'undefined') return;
-
-  const params: Record<string, any> = {
-    campaign,
-    page_path: window.location.pathname,
-    ...extra,
-  };
-
-  if (import.meta.env.DEV || window.location.search.includes('debug_mode=true')) {
-    params.debug_mode = true;
-  }
-
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', event, params);
-  } else {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(['event', event, params]);
+    window.dataLayer.push(['event', 'teacher_application', params]);
   }
 }

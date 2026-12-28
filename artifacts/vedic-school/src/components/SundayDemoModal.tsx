@@ -159,7 +159,7 @@ export function SundayDemoModal() {
       setIsSubmitted(true);
       trackLeadSubmission('sunday_demo_modal', 'vedic_maths');
     } else {
-      setSubmitError(result.error || 'Failed to reserve spot. Please try again.');
+      setSubmitError(result.error || 'Failed to register. Please try again.');
     }
   };
 
@@ -170,15 +170,12 @@ export function SundayDemoModal() {
       </div>
 
       <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-medium mb-4">
-        Spot Reserved!
+        Thank you for registering
       </h3>
 
       <div className="bg-white/75 border border-[#E6DDCF] rounded-2xl p-5 mb-6 text-foreground/80 leading-relaxed text-sm sm:text-base space-y-3 shadow-2xs text-left sm:text-center">
         <p className="font-medium text-foreground">
-          Thank you for registering with The Vedic School.
-        </p>
-        <p className="text-foreground/75 text-sm">
-          You'll soon receive the confirmation, and the class link to your WhatsApp before the session.
+          We'll get back to you soon.
         </p>
       </div>
 
@@ -196,10 +193,10 @@ export function SundayDemoModal() {
       successContent={successContent}
       title={
         <h2 className="font-serif text-2xl sm:text-[28px] md:text-3xl text-foreground font-normal leading-[1.2] tracking-tight mb-2 text-center">
-          Join Sunday’s Free Vedic Maths Demo
+          Register for a free class
         </h2>
       }
-      subtitle="Experience the method and see how Maths can feel more natural, clear and confident."
+      subtitle="A one-to-one class with Meenakshi. Share your details and we'll get back to you."
     >
       <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-4 pt-1 sm:pt-2">
         {/* Parent Name */}
@@ -377,10 +374,10 @@ export function SundayDemoModal() {
             className="w-full py-3 sm:py-3.5 px-6 rounded-xl bg-primary hover:bg-[#A84824] active:scale-[0.99] text-white font-medium text-base shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
           >
             {isSubmitting ? (
-              <span>Reserving...</span>
+              <span>Registering...</span>
             ) : (
               <>
-                <span>Reserve my spot</span>
+                <span>Register</span>
                 <span className="text-lg leading-none">→</span>
               </>
             )}

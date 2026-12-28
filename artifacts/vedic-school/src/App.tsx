@@ -10,6 +10,7 @@ import Home from '@/pages/Home';
 import VedicMaths from '@/pages/VedicMaths';
 import About from '@/pages/About';
 import CurriculumAligned from '@/pages/CurriculumAligned';
+import TeacherTraining from '@/pages/TeacherTraining';
 import Contact from '@/pages/Contact';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import TermsOfService from '@/pages/TermsOfService';
@@ -18,7 +19,6 @@ import Admin from '@/pages/Admin';
 import Blog from '@/pages/Blog';
 import BlogPostPage from '@/pages/BlogPostPage';
 import AuthorProfile from '@/pages/AuthorProfile';
-import CanadaDemo from '@/pages/CanadaDemo';
 
 const queryClient = new QueryClient();
 
@@ -37,10 +37,6 @@ function Router() {
     <Switch>
       <Route path="/admin" component={Admin} />
       <Route path="/admin/:rest*" component={Admin} />
-      <Route path="/canada-demo">
-        <ScrollToTop />
-        <CanadaDemo />
-      </Route>
       <Route>
         <Layout>
           <ScrollToTop />
@@ -49,6 +45,7 @@ function Router() {
             <Route path="/vedic-maths" component={VedicMaths} />
             <Route path="/about" component={About} />
             <Route path="/curriculum-aligned" component={CurriculumAligned} />
+            <Route path="/teacher-training" component={TeacherTraining} />
             <Route path="/contact" component={Contact} />
             <Route path="/blog" component={Blog} />
             <Route path="/blog/:slug" component={BlogPostPage} />
@@ -67,7 +64,6 @@ function Router() {
 import { DemoModalProvider } from '@/context/DemoModalContext';
 import { SundayDemoModal } from '@/components/SundayDemoModal';
 import { PersonalAssessmentModal } from '@/components/PersonalAssessmentModal';
-import { CanadaDemoPopup } from '@/components/CanadaDemoPopup';
 
 function App() {
   return (
@@ -76,7 +72,6 @@ function App() {
         <DemoModalProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
             <Router />
-            <CanadaDemoPopup />
           </WouterRouter>
           <SundayDemoModal />
           <PersonalAssessmentModal />

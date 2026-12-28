@@ -33,9 +33,9 @@ const VALID_STATIC_ROUTES = new Set([
   '/vedic-maths',
   '/about',
   '/curriculum-aligned',
+  '/teacher-training',
   '/contact',
   '/blog',
-  '/canada-demo',
   '/privacy-policy',
   '/terms-of-service',
   '/cookie-policy',
@@ -163,6 +163,14 @@ function spa404Plugin(supabaseUrl?: string, supabaseKey?: string) {
         const isDocRequest = accept.includes('text/html') || !accept || accept.includes('*/*');
         if (!isDocRequest) {
           return next();
+        }
+
+        // Retired Canada demo landing page: permanent redirect to the home page
+        if (urlObj.pathname === '/canada-demo' || urlObj.pathname.startsWith('/canada-demo/')) {
+          res.statusCode = 301;
+          res.setHeader('Location', '/');
+          res.end();
+          return;
         }
 
         // Trailing slash redirect: non-root paths ending with / return 301 to canonical no-slash URL

@@ -125,6 +125,7 @@ export function Footer({ compact = false }: { compact?: boolean } = {}) {
             <ul className="space-y-4">
               <li><Link href="/vedic-maths" className="text-background/80 hover:text-white transition-colors text-sm">Vedic Maths</Link></li>
               <li><Link href="/curriculum-aligned" className="text-background/80 hover:text-white transition-colors text-sm">Curriculum-Aligned Maths</Link></li>
+              <li><Link href="/teacher-training" className="text-background/80 hover:text-white transition-colors text-sm">Teacher training</Link></li>
             </ul>
           </div>
 

@@ -74,3 +74,33 @@ export const CURRICULUM_ALIGNED_FAQS: FAQItem[] = [
       'No. These classes complement school by giving your child focused teaching, practice and individual support around the Maths they are already learning.',
   },
 ];
+
+/**
+ * FAQs for Vedic Maths teacher training (/teacher-training)
+ */
+export const TEACHER_TRAINING_FAQS: FAQItem[] = [
+  {
+    question: 'Do I need teaching experience?',
+    answer:
+      "No. If you're strong in Maths and good at explaining ideas to children, we'll train you in how we teach. Teachers and tutors are welcome to apply too.",
+  },
+  {
+    question: 'Do I need to know Vedic Maths already?',
+    answer:
+      'No. The training covers the Vedic Maths methods and the reasoning behind each one, so you can explain to a child why a method works, not just how to use it.',
+  },
+  {
+    question: 'How much does the training cost?',
+    answer:
+      'The training is paid. We share the fee and the schedule on the selection call, once we both know the programme suits you.',
+  },
+  {
+    question: 'Is the training online?',
+    answer: "Yes. It's live online with Meenakshi Koul, so you can join from anywhere.",
+  },
+  {
+    question: 'What happens after the training?',
+    answer:
+      "You teach The Vedic School's live online Vedic Maths classes for children aged 9 to 15, using the same method every class follows, and we pay you for the classes you teach.",
+  },
+];

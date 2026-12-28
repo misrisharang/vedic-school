@@ -939,7 +939,7 @@ function ProgrammeCTA({
             Experience Vedic Maths in Action
           </h3>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            See how mental maths shortcuts, speed calculation, and number sense rebuild confidence. Join our live parent-child Sunday demo.
+            See how mental maths shortcuts, speed calculation, and number sense rebuild confidence. Register for a free one-to-one class with Meenakshi.
           </p>
         </div>
 
@@ -949,7 +949,7 @@ function ProgrammeCTA({
             onClick={onOpenDemo}
             className="px-5 py-2.5 rounded-xl bg-[#446342] hover:bg-[#385236] text-white text-xs font-semibold shadow-xs transition-colors whitespace-nowrap text-center"
           >
-            Join Sunday's Free Demo
+            Register for a free class
           </button>
           <Link
             href="/vedic-maths"
@@ -1010,7 +1010,7 @@ function ProgrammeCTA({
           onClick={onOpenDemo}
           className="px-4 py-2.5 rounded-xl bg-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))]/90 text-white text-xs font-semibold shadow-xs transition-colors whitespace-nowrap text-center"
         >
-          Sunday Demo Class
+          Register for a free class
         </button>
         <Link
           href="/curriculum-aligned"

@@ -14,7 +14,7 @@ import { getAboutSchema } from '@/seo/schema';
 const background = [
   {
     title: '20+ years teaching Maths',
-    body: 'Began in Mumbai. Today she teaches in Gurugram, and online for children in India, the UAE, Canada, the USA, Australia and Singapore.',
+    body: 'Began in Mumbai. Today she teaches in Gurugram, and online for children in India, the UAE, the USA, Australia and Singapore.',
   },
   {
     title: 'UX and Algorithms, IISc Bangalore',
@@ -60,7 +60,7 @@ export default function About() {
               </p>
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                 <Button size="lg" onClick={() => bookDemo('hero')}>
-                  Book a free demo class
+                  Register for a free class
                 </Button>
                 <a
                   href="#her-story"
@@ -163,7 +163,7 @@ export default function About() {
           <FadeIn>
             <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">See the method in a real class</h2>
             <p className="mt-5 text-lg md:text-xl text-white/90">
-              Join a free demo class, or book an assessment for help with school Maths.
+              Register for a free class, or book an assessment for help with school Maths.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <Button
@@ -172,7 +172,7 @@ export default function About() {
                 className="text-primary font-semibold w-full sm:w-auto"
                 onClick={() => bookDemo('contact_section')}
               >
-                Book a free demo class
+                Register for a free class
               </Button>
               <Button
                 variant="ghost"

@@ -7,7 +7,7 @@
 // ==============================================================================
 
 import { abs } from './site';
-import { VEDIC_MATHS_FAQS, CURRICULUM_ALIGNED_FAQS, FAQItem } from '@/data/faqs';
+import { VEDIC_MATHS_FAQS, CURRICULUM_ALIGNED_FAQS, TEACHER_TRAINING_FAQS, FAQItem } from '@/data/faqs';
 import { VEDIC_MATHS_VS_ABACUS_FAQS } from '@/data/published-articles';
 import type { BlogFAQItem, Author } from '@/types/blog';
 
@@ -174,7 +174,7 @@ export function getHomeSchema() {
       url: abs('/'),
       name: 'The Vedic School | Vedic Maths & Curriculum-Aligned Classes',
       description:
-        'Meenakshi Koul teaches Vedic Maths and curriculum-aligned classes across CBSE, ICSE, IB and beyond, in Gurugram and online. Book a free demo class.',
+        'Meenakshi Koul teaches Vedic Maths and curriculum-aligned classes across CBSE, ICSE, IB and beyond, in Gurugram and online. Register for a free class with Meenakshi.',
       isPartOf: {
         '@id': abs('/#website'),
       },
@@ -237,63 +237,6 @@ export function getVedicMathsSchema(faqs: FAQItem[] = VEDIC_MATHS_FAQS) {
 }
 
 /**
- * Canada Demo Campaign (/canada-demo) Schema
- */
-export function getCanadaDemoSchema(faqs: FAQItem[]) {
-  return createSchemaGraph([
-    {
-      '@type': 'WebPage',
-      '@id': abs('/canada-demo#webpage'),
-      url: abs('/canada-demo'),
-      name: 'Free Online Vedic Maths Demo Class | The Vedic School',
-      description:
-        'Join Meenakshi Koul for a free online Vedic Maths demo class on Sunday, November 22, 2026 at 11:00 AM Eastern Time. Help your child build calculation fluency and confidence.',
-      isPartOf: {
-        '@id': abs('/#website'),
-      },
-      about: {
-        '@id': abs('/#organization'),
-      },
-    },
-    {
-      '@type': 'Event',
-      '@id': abs('/canada-demo#event'),
-      name: 'Free Online Vedic Maths Demo Class',
-      description:
-        'A live introductory Vedic Maths demo class for children aged 9 to 15, led by Meenakshi Koul.',
-      startDate: '2026-11-22T11:00:00-05:00',
-      previousStartDate: '2026-11-15T11:00:00-05:00',
-      eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
-      eventStatus: 'https://schema.org/EventRescheduled',
-      location: {
-        '@type': 'VirtualLocation',
-        url: abs('/canada-demo'),
-      },
-      organizer: {
-        '@id': abs('/#organization'),
-      },
-      isAccessibleForFree: true,
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': abs('/canada-demo#faq'),
-      isPartOf: {
-        '@id': abs('/canada-demo#webpage'),
-      },
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    },
-  ]);
-}
-
-
-/**
  * Curriculum-Aligned Maths (/curriculum-aligned) Schema
  * Contains WebPage + Service + FAQPage (using exact 5 visible Curriculum FAQs).
  * References global #website and #organization without duplicating them.
@@ -331,6 +274,45 @@ export function getCurriculumAlignedSchema(faqs: FAQItem[] = CURRICULUM_ALIGNED_
       '@id': abs('/curriculum-aligned#faq'),
       isPartOf: {
         '@id': abs('/curriculum-aligned#webpage'),
+      },
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ]);
+}
+
+/**
+ * Teacher Training (/teacher-training) Schema
+ * Contains WebPage + FAQPage (using the visible teacher-training FAQs).
+ * References global #website and #organization without duplicating them.
+ */
+export function getTeacherTrainingSchema(faqs: FAQItem[] = TEACHER_TRAINING_FAQS) {
+  return createSchemaGraph([
+    {
+      '@type': 'WebPage',
+      '@id': abs('/teacher-training#webpage'),
+      url: abs('/teacher-training'),
+      name: 'Vedic Maths Teacher Training | The Vedic School',
+      description:
+        "Train with Meenakshi Koul to teach Vedic Maths, live online, then teach The Vedic School's classes for children aged 9 to 15. No teaching experience needed.",
+      isPartOf: {
+        '@id': abs('/#website'),
+      },
+      about: {
+        '@id': abs('/#organization'),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': abs('/teacher-training#faq'),
+      isPartOf: {
+        '@id': abs('/teacher-training#webpage'),
       },
       mainEntity: faqs.map((faq) => ({
         '@type': 'Question',

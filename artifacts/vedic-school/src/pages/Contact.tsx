@@ -475,7 +475,7 @@ export default function Contact() {
                 }}
                 className="w-full sm:w-auto"
               >
-                Book a free demo class
+                Register for a free class
               </Button>
               <Button
                 size="lg"

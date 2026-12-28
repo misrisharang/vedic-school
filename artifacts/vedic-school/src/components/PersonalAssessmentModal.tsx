@@ -202,7 +202,7 @@ export function PersonalAssessmentModal() {
           Thank you for registering with The Vedic School.
         </p>
         <p className="text-foreground/75 text-sm">
-          You'll soon receive the confirmation, and the assessment details on your WhatsApp.
+          We'll get back to you soon.
         </p>
       </div>
 

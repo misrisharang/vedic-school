@@ -26,7 +26,6 @@ const GOOGLE_REVIEWS_URL =
 const countries = [
   { name: 'India', flag: '🇮🇳' },
   { name: 'UAE', flag: '🇦🇪' },
-  { name: 'Canada', flag: '🇨🇦' },
   { name: 'USA', flag: '🇺🇸' },
   { name: 'Australia', flag: '🇦🇺' },
   { name: 'Singapore', flag: '🇸🇬' },
@@ -77,7 +76,7 @@ export default function Home() {
   const heroActions = (
     <>
       <Button size="lg" onClick={() => bookDemo('hero')}>
-        Book a free demo class
+        Register for a free class
       </Button>
       <a
         href="#courses"
@@ -92,7 +91,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Seo
         title="The Vedic School | Vedic Maths & Curriculum-Aligned Classes"
-        description="Meenakshi Koul teaches Vedic Maths and curriculum-aligned classes across CBSE, ICSE, IB and beyond, in Gurugram and online. Book a free demo class."
+        description="Meenakshi Koul teaches Vedic Maths and curriculum-aligned classes across CBSE, ICSE, IB and beyond, in Gurugram and online. Register for a free class with Meenakshi."
         path="/"
         ogImage="/og/home.jpg"
         ogImageWidth={1200}
@@ -161,7 +160,7 @@ export default function Home() {
                     Faster, more confident calculation, with every method explained, never memorised.
                   </p>
                   <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-                    <Button onClick={() => bookDemo('two_ways_section')}>Book a free demo class</Button>
+                    <Button onClick={() => bookDemo('two_ways_section')}>Register for a free class</Button>
                     <Link
                       href="/vedic-maths"
                       onClick={() => trackCtaClick('explore_vedic_maths', 'two_ways_section', 'vedic_maths')}
@@ -360,9 +359,9 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-primary">
         <div className="container mx-auto px-4 md:px-6 text-center max-w-3xl">
           <FadeIn>
-            <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">Start with a free demo class</h2>
+            <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">Start with a free one-to-one class</h2>
             <p className="mt-5 text-lg md:text-xl text-white/90">
-              See Meenakshi's method at work in a real class before you decide.
+              See how Meenakshi teaches and how your child responds.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <Button
@@ -371,7 +370,7 @@ export default function Home() {
                 className="text-primary font-semibold w-full sm:w-auto"
                 onClick={() => bookDemo('contact_section')}
               >
-                Book a free demo class
+                Register for a free class
               </Button>
               <Button
                 variant="ghost"

@@ -144,9 +144,9 @@ export function Navbar({ isBarDismissed, onDismissBar }: NavbarProps = {}) {
                   openDemoModal();
                 }}
                 className="bg-primary hover:bg-primary/90 text-white font-medium px-5 py-2.5 rounded-full text-sm shadow-xs hover:shadow-sm transition-all focus-visible:ring-primary"
-                aria-label="Book a free demo class"
+                aria-label="Register for a free class"
               >
-                Book a free demo class
+                Register for a free class
               </Button>
             </div>
 
@@ -230,7 +230,7 @@ export function Navbar({ isBarDismissed, onDismissBar }: NavbarProps = {}) {
                 openDemoModal();
               }}
             >
-              Book a free demo class
+              Register for a free class
             </Button>
           </div>
         </div>

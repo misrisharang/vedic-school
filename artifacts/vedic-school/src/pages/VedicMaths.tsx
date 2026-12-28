@@ -94,8 +94,8 @@ const progressionStages = [
 const classFacts = [
   { Icon: Clock, label: '1-hour live classes' },
   { Icon: CalendarDays, label: '4 to 5 classes a month' },
-  { Icon: Users, label: 'Up to 10 children a batch' },
-  { Icon: MessageCircleQuestion, label: 'A doubt class every week' },
+  { Icon: Users, label: 'One child in every class' },
+  { Icon: MessageCircleQuestion, label: "Time for your child's doubts" },
 ];
 
 const classSteps: RoadmapStep[] = [
@@ -155,7 +155,7 @@ export default function VedicMaths() {
               </p>
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                 <Button size="lg" onClick={() => bookDemo('hero')}>
-                  Book a free demo class
+                  Register for a free class
                 </Button>
                 <a
                   href="#what-your-child-learns"
@@ -336,9 +336,9 @@ export default function VedicMaths() {
       <section className="py-16 md:py-24 bg-primary">
         <div className="container mx-auto px-4 md:px-6 text-center max-w-3xl">
           <FadeIn>
-            <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">Free demo class every Sunday</h2>
+            <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">A free one-to-one class</h2>
             <p className="mt-5 text-lg md:text-xl text-white/90">
-              Your child joins a live group session and tries the method before you decide.
+              Your child tries the method with Meenakshi before you decide.
             </p>
             <Button
               variant="white"
@@ -346,7 +346,7 @@ export default function VedicMaths() {
               className="mt-8 text-primary font-semibold w-full sm:w-auto"
               onClick={() => bookDemo('contact_section')}
             >
-              Book a free demo class
+              Register for a free class
             </Button>
           </FadeIn>
         </div>

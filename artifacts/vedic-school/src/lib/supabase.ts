@@ -43,8 +43,6 @@ export const supabase = createClient(
   }
 );
 
-import { getUpcomingSundayInIST } from './demoDate';
-
 export interface DemoRegistrationPayload {
   registration_type: 'demo';
   parent_name: string;
@@ -77,7 +75,7 @@ export type RegistrationPayload = DemoRegistrationPayload | AssessmentRegistrati
 
 export async function submitRegistration(
   data: RegistrationPayload,
-  options: { sendConfirmation?: boolean } = {}
+  _options: { sendConfirmation?: boolean } = {}
 ): Promise<{ success: boolean; error?: string }> {
   if (isPreviewMode) return previewSuccess();
 
@@ -89,22 +87,8 @@ export async function submitRegistration(
   }
 
   try {
-    let assignedDemoDate: string | undefined;
-    let insertData: any;
-
-    if (data.registration_type === 'demo') {
-      // 1. Use explicit demo_date if provided (e.g. campaign landing page), otherwise calculate upcoming Sunday in IST
-      const assignedSunday = data.demo_date ? { isoDate: data.demo_date } : getUpcomingSundayInIST();
-      assignedDemoDate = assignedSunday.isoDate;
-      insertData = {
-        ...data,
-        demo_date: assignedDemoDate,
-      };
-    } else {
-      // Assessments must NEVER receive a demo_date
-      const { demo_date, ...rest } = data as any;
-      insertData = rest;
-    }
+    // Do not save a Sunday demo_date with registrations.
+    const { demo_date: _ignoredDemoDate, ...insertData } = data as any;
 
     const { error } = await supabase.from('registrations').insert([insertData]);
 
@@ -116,21 +100,7 @@ export async function submitRegistration(
       };
     }
 
-    // Step 4 & 5: ONLY after Supabase confirms successful registration, trigger confirmation email
-    // passing the exact persisted demo_date from that registration
-    // Campaign classes outside the regular Sunday slot opt out, since the email states 11:00 AM IST.
-    if (data.registration_type === 'demo' && options.sendConfirmation !== false) {
-      sendDemoConfirmationEmail({
-        parentName: data.parent_name,
-        childName: data.child_name,
-        email: data.email,
-        demoDate: assignedDemoDate,
-      }).catch((emailErr) => {
-        // Technical error recorded safely without impacting registration or exposing credentials
-        console.error('[Demo Confirmation Email] Non-blocking dispatch caught error:', emailErr);
-      });
-    }
-
+    // Confirmation emails are paused for now. sendDemoConfirmationEmail is kept below for later use.
     return { success: true };
   } catch (err: any) {
     console.error('[Supabase Unexpected Error]', err);

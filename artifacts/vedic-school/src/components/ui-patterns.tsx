@@ -580,7 +580,7 @@ export function TwoPathCTA({
 export function ClosingCTABand({
   title,
   subtitle,
-  cta = "Book a free demo class",
+  cta = "Register for a free class",
   onCtaClick,
   children,
 }: {

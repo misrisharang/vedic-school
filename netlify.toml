@@ -8,12 +8,6 @@
   PORT = "5173"
   BASE_PATH = "/"
 
-# Country lookup for the Canada campaign pop-up (returns only an ISO country code).
-# Declared first so it answers directly instead of passing through trailing-slash.
-[[edge_functions]]
-  function = "visitor-country"
-  path = "/api/visitor-country"
-
 [[edge_functions]]
   function = "trailing-slash"
   path = "/*"
@@ -48,6 +42,19 @@
   from = "/admin/*"
   to = "/index.html"
   status = 200
+
+# Retired Canada demo landing page: permanent redirect to the home page
+[[redirects]]
+  from = "/canada-demo"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/canada-demo/*"
+  to = "/"
+  status = 301
+  force = true
 
 # Sitemap aliases: ensure /sitemap and /sitemap_index.xml redirect to /sitemap.xml
 [[redirects]]
