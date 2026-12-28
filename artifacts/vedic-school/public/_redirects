@@ -1,3 +1,7 @@
+# Retired Canada demo landing page: permanent redirect to the home page
+/canada-demo                    /             301!
+/canada-demo/*                  /             301!
+
 # Client-side SPA rewrites for private admin routes (HTTP 200)
 /admin                          /index.html   200
 /admin/*                        /index.html   200
